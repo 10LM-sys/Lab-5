@@ -1,0 +1,165 @@
+body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f0f0f0;
+    }
+
+    .building {
+      width: 200px;
+      height: 350px;
+      background: #fdf5e6; 
+      border: 2px solid #000;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0;
+      box-sizing: border-box;
+    }
+
+   
+    .roof {
+      width: 360px;
+      height: 20px;
+      background: #4c6551;
+      border: 2px solid #000;
+      position: absolute;
+      top: -22px;
+      left: -12px;
+    }
+
+    
+    .base {
+      width: 360px;
+      height: 20px;
+      background: #4c6551;
+      border: 2px solid #000;
+      position: absolute;
+      bottom: -22px;
+      left: -12px;
+    }
+
+    
+    .windows {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-gap: 10px;
+      width: 140px;
+      margin-top: 10px;
+    }
+
+    .window {
+      width: 40px;
+      height: 40px;
+      background: #3b5c6a;
+      border: 2px solid #000;
+    }
+    .entr {
+      position: absolute;
+      bottom: 0px; 
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    
+    .door-top {
+      width: 200px;
+      height: 15px;
+      background: #2e5034;
+      border: 2px solid #000;
+      margin-bottom: -3px;
+      z-index:1;
+    }
+
+   
+    .door-area {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    
+    .pillar {
+      width: 10px;
+      
+      background: #c49235; 
+      border: 2px solid #000;
+      margin-bottom:  -10px;
+      
+      
+    }
+
+    
+    .door {
+      width: 100px;
+      height: 100px;
+      background: #3b5c6a;
+      border: 2px solid #000;
+      display: flex;
+      margin-left:8px;
+      margin-right: 8px;
+    }
+
+    .door div {
+      flex: 1;
+      border-right: 2px solid #000;
+    }
+
+    .door div:last-child {
+      border-right: none;
+    }
+
+.city {
+  display: flex;
+  justify-content: center;
+  gap: 80px;       
+  margin-top: 50px;  
+}
+
+.building {
+  width: 350px;   
+  height: 500px;
+  background-color: rgb(182, 196, 112);
+  border: 5px solid rgb(182, 196, 112);
+  position: relative;
+}
+.city {
+  position: relative;
+}
+
+.building {
+  position: relative;
+  z-index: 1; /* المباني فوق الشارع */
+}
+
+.street {
+  width: 100%;
+  height: 80px;
+  background: #333;
+  position: absolute;
+  bottom: 0;       /* يخلي الشارع في أسفل المدينة */
+  left: 0;
+  z-index: 2;      /* الشارع قدام المباني */
+}
+
+.street::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: repeating-linear-gradient(
+    to right,
+    white 0px,
+    white 50px,
+    transparent 40px,
+    transparent 80px
+  );
+  transform: translateY(-50%);
+}
+
